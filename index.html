@@ -329,7 +329,7 @@
       background-color: #000000;
     }
 
-    /* 背景レイヤー（画像がない時の宇宙・大気圏風フォールバック付き） */
+    /* 背景動画・フォールバックレイヤー */
     .bg-media {
       position: absolute;
       inset: 0;
@@ -338,17 +338,18 @@
       background: #000000;
     }
 
-    .bg-media img {
+    .bg-media video.bg-video {
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       opacity: 0.72;
       transform: scale(1.03);
-      transition: transform 0.1s linear;
+      pointer-events: none;
     }
 
-    /* 画像未設置時に自動で見える軌道リムライト演出 */
+    /* 動画未設置時に自動で見える軌道リムライト演出 */
     .bg-horizon {
       position: absolute;
       inset: 0;
@@ -633,21 +634,20 @@
        OP VIDEO OVERLAY
        ========================================= -->
   <div id="op-overlay">
-    <!-- OP中のロゴ設置場所（logo.png を置くと表示されます） -->
+    <!-- OP中のロゴ設置場所 -->
     <div class="op-logo-slot">
       <div class="logo-link">
-        <img src="logo.png" alt="DUSCNETWORK" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-        <span class="logo-fallback" style="display:none;">DUSCNETWORK</span>
+        <img src="https://ik.imagekit.io/uoooybhtj/514_QQTCJzp_1.webp" alt="DUSCNETWORK" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <span class="logo-fallback" style="display:none;">DUSCNetwork</span>
       </div>
     </div>
 
-    <!-- 【動画の指定】src="op.mp4" を再生したい動画ファイルに変更してください -->
     <video id="op-video" autoplay muted playsinline preload="auto">
       <source id="op-source" src="https://www.image2url.com/r2/default/videos/1798693667915-816bfefa-6328-40c5-a9e8-2bbc9f6904dc.mp4" type="video/mp4">
     </video>
 
     <div id="op-error">
-      <p style="font-weight:700; letter-spacing:0.08em; margin-bottom:6px;">VIDEO NOT FOUND: op.mp4</p>
+      <p style="font-weight:700; letter-spacing:0.08em; margin-bottom:6px;">VIDEO NOT FOUND</p>
       <p style="color:#a0a0a0;">動画ファイルが見つかりません。右下の SKIP から本編へ進めます。</p>
     </div>
 
@@ -663,10 +663,10 @@
        HEADER (ロゴ設置場所)
        ========================================= -->
   <header id="site-header">
-    <!-- 【ロゴの設置場所】同じフォルダに logo.png (または logo.svg) を配置してください -->
+    <!-- ヘッダー用ロゴ（必要ならOPと同じURLに変更してください） -->
     <a href="#hero" class="logo-link" aria-label="DUSCNETWORK Home">
       <img src="logo.png" alt="DUSCNETWORK" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-      <span class="logo-fallback" style="display:none;">DUSCNETWORK</span>
+      <span class="logo-fallback" style="display:none;">DUSCNetwork</span>
     </a>
 
     <nav class="header-nav">
@@ -693,20 +693,22 @@
   </div>
 
   <!-- =========================================
-       SECTION 1: HERO
+       SECTION 1: HERO (背景動画)
        ========================================= -->
   <section id="hero" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-1"></div>
-      <!-- 背景画像を置きたい場合は bg-hero.jpg を同じフォルダに配置 -->
-      <img src="bg-hero.jpg" alt="" onerror="this.style.display='none'">
+      <!-- 【背景動画1】src="bg-hero.mp4" を再生したい背景動画URL・パスに変更 -->
+      <video class="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="https://www.image2url.com/r2/default/videos/1798697818805-e0e5523f-a137-4397-b4d8-76d05c35d94e.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="bg-scrim"></div>
 
     <div class="section-inner">
       <div class="copy-block reveal">
-        <div class="kicker">Internet Tooling &amp; Technical Research</div>
-        <h1 class="display-title">DUSCNETWORK</h1>
+        <div class="kicker">Internet Tooling &amp; </div>
+        <h1 class="display-title">DUSCNetwork</h1>
         <p class="copy-desc">
           多方面なインターネットサービス、コミュニティ上で動作する実用ツールの開発と、ネットワーク・クライアント技術の検証を行う独立系技研団体
         </p>
@@ -716,35 +718,41 @@
   </section>
 
   <!-- =========================================
-       SECTION 2: FEATURED PROJECT (PROZEMI)
+       SECTION 2: FEATURED PROJECT (背景動画)
        ========================================= -->
   <section id="project" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-2"></div>
-      <img src="bg-project.jpg" alt="" onerror="this.style.display='none'">
+      <!-- 【背景動画2】src="bg-project.mp4" を再生したい背景動画URL・パスに変更 -->
+      <video class="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="bg-project.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="bg-scrim"></div>
 
     <div class="section-inner">
       <div class="copy-block reveal">
-        <div class="kicker">Active Observation Project</div>
+        <div class="kicker">アクティブプロジェクト</div>
         <h2 class="display-title">Langley<br>プロジェクト</h2>
         <p class="copy-desc">
           プログラミングゼミ内の公開ノードを巡回し、作品数・アカウント構造・アクティビティをリアルタイムで観測・インデックス化する調査プロジェクト
         </p>
-        <!-- 先ほどのプロジェクトページへのリンクを設定してください -->
-        <a href="prozemi.html" class="sx-btn">Open Project</a>
+        <!-- 外部ドメインの場合は https://prozemi.death.cl に書き換えてください -->
+        <a href="prozemi.death.cl" class="sx-btn">Open Project</a>
       </div>
     </div>
   </section>
 
   <!-- =========================================
-       SECTION 3: TOOLS & SPECIFICATIONS
+       SECTION 3: TOOLS & SPECIFICATIONS (背景動画)
        ========================================= -->
   <section id="tools" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-3"></div>
-      <img src="bg-tools.jpg" alt="" onerror="this.style.display='none'">
+      <!-- 【背景動画3】src="bg-tools.mp4" を再生したい背景動画URL・パスに変更 -->
+      <video class="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="bg-tools.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="bg-scrim"></div>
 
@@ -793,12 +801,15 @@
   </section>
 
   <!-- =========================================
-       SECTION 4: RESEARCH & NOTES
+       SECTION 4: RESEARCH & NOTES (背景動画)
        ========================================= -->
   <section id="research" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-1" style="transform: scaleY(-1); opacity: 0.7;"></div>
-      <img src="bg-research.jpg" alt="" onerror="this.style.display='none'">
+      <!-- 【背景動画4】src="bg-research.mp4" を再生したい背景動画URL・パスに変更 -->
+      <video class="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="bg-research.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="bg-scrim"></div>
 
@@ -875,10 +886,12 @@
         document.body.classList.remove('is-op-locked');
         sessionStorage.setItem('dusc_sx_op', '1');
         triggerVisibleReveals();
+        syncBackgroundVideos();
       }
 
       function replayOp() {
         closeMobileDrawer();
+        pauseAllBackgroundVideos();
         errorEl.style.display = 'none';
         progressEl.style.width = '0%';
         opOverlay.classList.remove('is-hidden');
@@ -895,9 +908,66 @@
         }
       }
 
+      /* =========================================
+         2. BACKGROUND VIDEO CONTROL (音声なし・画面内のみ再生)
+         ========================================= */
+      const bgVideos = document.querySelectorAll('.bg-video');
+
+      bgVideos.forEach((vid) => {
+        vid.muted = true;
+        vid.loop = true;
+
+        // 動画が存在しない・読み込めない時は非表示にしてCSS背景を見せる
+        const hideOnErr = () => {
+          vid.style.display = 'none';
+        };
+        vid.addEventListener('error', hideOnErr);
+        const src = vid.querySelector('source');
+        if (src) src.addEventListener('error', hideOnErr);
+      });
+
+      function pauseAllBackgroundVideos() {
+        bgVideos.forEach((vid) => {
+          vid.pause();
+        });
+      }
+
+      function syncBackgroundVideos() {
+        if (document.body.classList.contains('is-op-locked')) return;
+        bgVideos.forEach((vid) => {
+          if (vid.style.display === 'none') return;
+          const rect = vid.getBoundingClientRect();
+          const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+          if (inView) {
+            vid.muted = true;
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }
+
+      const bgObserver = new IntersectionObserver((entries) => {
+        if (document.body.classList.contains('is-op-locked')) return;
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (vid.style.display === 'none') return;
+          if (entry.isIntersecting) {
+            vid.muted = true;
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }, { threshold: 0.05 });
+
+      bgVideos.forEach((vid) => bgObserver.observe(vid));
+
+      /* OP初回起動判定 */
       if (SKIP_IF_WATCHED && sessionStorage.getItem('dusc_sx_op') === '1') {
         closeOp();
       } else {
+        pauseAllBackgroundVideos();
         const p = opVideo.play();
         if (p !== undefined) {
           p.catch(() => {
@@ -942,7 +1012,7 @@
       });
 
       /* =========================================
-         2. HEADER SCROLL BEHAVIOR (SpaceX Style)
+         3. HEADER SCROLL BEHAVIOR (SpaceX Style)
          ========================================= */
       const header = document.getElementById('site-header');
       let lastScrollY = window.scrollY;
@@ -966,7 +1036,7 @@
       }, { passive: true });
 
       /* =========================================
-         3. MOBILE DRAWER
+         4. MOBILE DRAWER
          ========================================= */
       const menuToggle = document.getElementById('menu-toggle');
       const mobileDrawer = document.getElementById('mobile-drawer');
@@ -984,7 +1054,7 @@
       });
 
       /* =========================================
-         4. SCROLL REVEAL
+         5. SCROLL REVEAL
          ========================================= */
       const reveals = document.querySelectorAll('.reveal');
       const revealObserver = new IntersectionObserver((entries) => {
@@ -1007,7 +1077,7 @@
       }
 
       /* =========================================
-         5. TOOLS SPEC SWITCHER
+         6. TOOLS SPEC SWITCHER
          ========================================= */
       const tools = [
         {
