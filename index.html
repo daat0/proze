@@ -329,7 +329,7 @@
       background-color: #000000;
     }
 
-    /* 背景動画・フォールバックレイヤー */
+    /* 背景動画・背景画像・フォールバックレイヤー */
     .bg-media {
       position: absolute;
       inset: 0;
@@ -338,7 +338,8 @@
       background: #000000;
     }
 
-    .bg-media video.bg-video {
+    .bg-media video.bg-video,
+    .bg-media img.bg-img {
       position: relative;
       width: 100%;
       height: 100%;
@@ -349,7 +350,7 @@
       pointer-events: none;
     }
 
-    /* 動画未設置時に自動で見える軌道リムライト演出 */
+    /* 画像・動画未設置時に自動で見える軌道リムライト演出 */
     .bg-horizon {
       position: absolute;
       inset: 0;
@@ -665,7 +666,7 @@
   <header id="site-header">
     <!-- ヘッダー用ロゴ（必要ならOPと同じURLに変更してください） -->
     <a href="#hero" class="logo-link" aria-label="DUSCNETWORK Home">
-      <img src="logo.png" alt="DUSCNETWORK" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+      <img src="https://ik.imagekit.io/uoooybhtj/514_QQTCJzp_1.webp" alt="DUSCNETWORK" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
       <span class="logo-fallback" style="display:none;">DUSCNetwork</span>
     </a>
 
@@ -698,7 +699,6 @@
   <section id="hero" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-1"></div>
-      <!-- 【背景動画1】src="bg-hero.mp4" を再生したい背景動画URL・パスに変更 -->
       <video class="bg-video" autoplay muted loop playsinline preload="auto">
         <source src="https://www.image2url.com/r2/default/videos/1798697818805-e0e5523f-a137-4397-b4d8-76d05c35d94e.mp4" type="video/mp4">
       </video>
@@ -718,15 +718,13 @@
   </section>
 
   <!-- =========================================
-       SECTION 2: FEATURED PROJECT (背景動画)
+       SECTION 2: FEATURED PROJECT (ここだけ背景画像)
        ========================================= -->
   <section id="project" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-2"></div>
-      <!-- 【背景動画2】src="bg-project.mp4" を再生したい背景動画URL・パスに変更 -->
-      <video class="bg-video" autoplay muted loop playsinline preload="auto">
-        <source src="bg-project.mp4" type="video/mp4">
-      </video>
+      <!-- 【2番目のセクション用 背景画像】src="bg-project.jpg" を設定したい画像URL・ファイル名に変更してください -->
+      <img class="bg-img" src="https://ik.imagekit.io/uoooybhtj/951_v1qAfTHT2.svg" alt="" onerror="this.style.display='none'">
     </div>
     <div class="bg-scrim"></div>
 
@@ -737,7 +735,6 @@
         <p class="copy-desc">
           プログラミングゼミ内の公開ノードを巡回し、作品数・アカウント構造・アクティビティをリアルタイムで観測・インデックス化する調査プロジェクト
         </p>
-        <!-- 外部ドメインの場合は https://prozemi.death.cl に書き換えてください -->
         <a href="https://prozemi.death.cl" class="sx-btn">Open Project</a>
       </div>
     </div>
@@ -749,7 +746,6 @@
   <section id="tools" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-3"></div>
-      <!-- 【背景動画3】src="bg-tools.mp4" を再生したい背景動画URL・パスに変更 -->
       <video class="bg-video" autoplay muted loop playsinline preload="auto">
         <source src="https://www.image2url.com/r2/default/videos/1798717071187-7c7f6363-dd07-4f7d-8344-f26842d0d872.mp4" type="video/mp4">
       </video>
@@ -806,7 +802,6 @@
   <section id="research" class="feature-section">
     <div class="bg-media">
       <div class="bg-horizon bg-horizon-1" style="transform: scaleY(-1); opacity: 0.7;"></div>
-      <!-- 【背景動画4】src="bg-research.mp4" を再生したい背景動画URL・パスに変更 -->
       <video class="bg-video" autoplay muted loop playsinline preload="auto">
         <source src="https://www.image2url.com/r2/default/videos/1798717306191-55fb2aeb-c51d-435e-98c8-dce09e826001.mp4" type="video/mp4">
       </video>
@@ -916,7 +911,6 @@
         vid.muted = true;
         vid.loop = true;
 
-        // 動画が存在しない・読み込めない時は非表示にしてCSS背景を見せる
         const hideOnErr = () => {
           vid.style.display = 'none';
         };
